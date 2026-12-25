@@ -13,6 +13,26 @@ spring:
               uri: lb://flowmanager
               predicates:
                 - Path=/api/v1/files/**
+              filters:
+                - TokenRelay=
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8180/realms/microservices
+      client:
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8180/realms/microservices
+            user-name-attribute: preferred_username
+        registration:
+          keycloak:
+            client-id: api-gateway
+            client-secret: SaRpa1JJ7dBIFgzWAUkcHTcXo1xTeM3D
+            scope:
+              - openid
+              - profile
+              - email
 
 eureka:
   client:
